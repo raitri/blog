@@ -17,5 +17,6 @@ class DatabaseSeeder extends Seeder
         $this->call(PostSeeder::class);
         $this->call(UserSeeder::class);
         $this->call(CommentSeeder::class);
+        $this->call(TagSeeder::class);
     }
 }
