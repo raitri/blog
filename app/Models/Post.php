@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * @property int $id
@@ -53,6 +54,12 @@ class Post extends Model
             return nl2br(htmlspecialchars($this->body));
         });
     }
+
+    public function authHasLiked(): Attribute {
+        return Attribute::get(function () {
+            return $this->likes()->where('user_id', Auth::user()->id)->exists();
+        });
+    }
     
     public function user() {
         return $this->belongsTo(User::class);
@@ -64,5 +71,9 @@ class Post extends Model
 
     public function tags() {
         return $this->belongsToMany(Tag::class);
+    }
+
+    public function likes() {
+        return $this->hasMany(Like::class);
     }
 }
