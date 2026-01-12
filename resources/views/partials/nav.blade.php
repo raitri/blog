@@ -23,7 +23,10 @@
     </div>
     <div class="navbar-center hidden lg:flex">
         <ul class="menu menu-horizontal px-1 z-10">
-            <li><a>Item 1</a></li>
+            @foreach (App\Models\Category::where('category_id', null)->get() as $category)
+                @include('partials.submenu')
+            @endforeach
+
             @auth
                 <li>
                     <details>
@@ -35,7 +38,6 @@
                     </details>
                 </li>
             @endauth
-            <li><a>Item 3</a></li>
         </ul>
     </div>
     <div class="navbar-end gap-2">
