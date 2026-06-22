@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Comment;
+use App\Models\Post;
 use App\Http\Requests\StoreCommentRequest;
 use App\Http\Requests\UpdateCommentRequest;
 
@@ -27,9 +28,14 @@ class CommentController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(StoreCommentRequest $request)
+    public function store(StoreCommentRequest $request, Post $post)
     {
-        //
+        $post->comments()->create([
+            'body'    => $request->validated()['body'],
+            'user_id' => $request->user()->id,
+        ]);
+
+        return redirect()->back()->with('success', 'Comment posted.');
     }
 
     /**
@@ -61,6 +67,10 @@ class CommentController extends Controller
      */
     public function destroy(Comment $comment)
     {
-        //
+        abort_unless($comment->user_id === auth()->id(), 403);
+
+        $comment->delete();
+
+        return redirect()->back()->with('success', 'Comment deleted.');
     }
 }
