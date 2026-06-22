@@ -3,7 +3,7 @@
 @section('content')
     <div class="card bg-base-300 w-1/2 mx-auto">
         <div class="card-body">
-            <form action="{{route('posts.store')}}" method="POST">
+            <form action="{{route('posts.store')}}" method="POST" enctype="multipart/form-data">
                 @csrf
                 <fieldset class="fieldset">
                     <legend class="fieldset-legend">@lang('Title')</legend>
@@ -19,6 +19,23 @@
                     @error('body')
                         <p class="label">{{ $message }}</p>
                     @enderror
+                </fieldset>
+                <fieldset class="fieldset">
+                    <legend class="fieldset-legend">Categories</legend>
+                    <select class="select w-full" name="category_id">
+                        <option disabled selected>Pick a Category</option>
+                        @foreach (App\Models\Category::all() as $category)
+                            <option value="{{ $category->id }}">{{ $category->name }}</option>
+                        @endforeach
+                    </select>
+                    @error('category_id')
+                        <p class="label">{{ $message }}</p>
+                    @enderror
+                </fieldset>
+                <fieldset class="fieldset">
+                    <legend class="fieldset-legend">Pick a file</legend>
+                    <input name="image[]" multiple type="file" class="file-input w-full" />
+                    <label class="label">Max size 2MB</label>
                 </fieldset>
                 <button class="btn btn-primary">Create</button>
             </form>
